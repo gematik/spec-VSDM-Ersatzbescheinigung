@@ -9,7 +9,7 @@ Hier finden Sie die technische Anlage und FHIR-Profile für die elektronische Er
 
 * eEB Version 2.0.0: [Technische Anlage eEB](https://www.gkv-datenaustausch.de/leistungserbringer/elektronische_ersatzbescheinigung/elektronische_ersatzbescheinigung.jsp)
 * FHIR-Profile: [Simplifier - VSDM-Ersatzbescheinigung](https://simplifier.net/VSDM-Ersatzbescheinigung/~introduction)
-* Testbeispiele zur eEB Version 2.0.0: [eEB-github-Repositor](https://github.com/gematik/spec-VSDM-Ersatzbescheinigung/tree/master/Resources/test)
+* Testbeispiele zur eEB Version 2.0.0: [eEB-github-Repository](https://github.com/gematik/spec-VSDM-Ersatzbescheinigung/tree/master/Resources/test)
 
 Diese Technische Anlage zur elektronischen Ersatzbescheinigung (eEB) regelt organisatorische und technische Sachverhalte zur Durchführung der Übermittlung von Anfragen und von Bescheinigungen über die Berechtigung zur Inanspruchnahme von Leistungen im Rahmen der vertragsärztlichen Versorgung nach § 291 Abs. 9 Satz 2 bis 8 SGB V zwischen Leistungserbringern und den Trägern der gesetzlichen Krankenversicherung. Das Dokument beschreibt Use Cases und Schnittstellen an verwendeten Komponenten und Diensten der Telematikinfrastruktur. Die eEB kommt in Fällen zum Einsatz, in denen keine elektronische Gesundheitskarte (eGK) als Versicherungsnachweis und Träger digitaler Patientenstammdaten (z. B. Name, KVNR) vorgelegt werden kann.
 
