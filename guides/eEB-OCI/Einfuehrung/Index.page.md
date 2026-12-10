@@ -3,28 +3,20 @@ parent:
 ---
 # Implementierungsleitfaden elektronische Ersatzbescheinigung (eEB/GKV) und Online Check-In (OCI/PKV)
 
-Elektronische Ersatzbescheinigung (GKV) und Online Check-In (PKV) dienen der sicheren digitalen Übermittlung von Versichertenstammdaten an Leistungserbringer. Die elektronische Ersatzbescheinigung kommt in Fällen zum Einsatz, in denen keine eGK als Versicherungsnachweis und Träger digitaler Patientenstammdaten (Name, KVNR, ...) vorgelegt werden kann. Der Online Check-in erfolgt primär, um Leistungserbringern die Krankenversichertennummer zur Nutzung von TI-Anwendungen bereitzustellen.
+Der bisherige Implementierungleitfaden für die elektronische Ersatzbescheinigung (eEB/GKV) wird ab sofort durch die Technische Anlage zur elektronischen Ersatzbescheinigung (eEB) ersetzt.
 
-Sowohl der Versand der elektronischen Ersatzbescheinigung (eEB) für gesetzlich Versicherte als auch der Online Check-in (OCI) für Privatversicherte erfolgen von einer Krankenkassenkasse/privaten Krankenversicherung an Leistungserbringer via KIM.
+Hier finden Sie die technische Anlage und FHIR-Profile für die elektronische Ersatzbescheinigung nach §291 Absatz 9 SGB V. 
 
-Um den PVS-Herstellern die Umsetzung durch das Einlesen von Patientendaten über das etablierte VSDM-Standardverfahren im GKV-Bereich zu erleichtern, verwenden die PKV Versicherungsunternehmen in der EEB-Bescheinigung die gleichen FHIR-Profile wie die Krankenkassen der GKV.
-Die Coverage-FHIR-Profile (`EEBCoverageEgk` und `EEBCoverageEgkNoAddressLine`) bieten dazu mit den optionalen Extensionen die Möglichkeit, dass PKV-Versicherungsunternehmen auf den Eintrag „geschuetzteVersichertendaten“ verzichten können.
+* eEB Version 2.0.0: [Technische Anlage eEB](https://www.gkv-datenaustausch.de/leistungserbringer/elektronische_ersatzbescheinigung/elektronische_ersatzbescheinigung.jsp)
+* FHIR-Profile: [Simplifier - VSDM-Ersatzbescheinigung](https://simplifier.net/VSDM-Ersatzbescheinigung/~introduction)
+* Testbeispiele zur eEB Version 2.0.0: [eEB-github-Repositor](https://github.com/gematik/spec-VSDM-Ersatzbescheinigung/tree/master/Resources/test)
 
-Das auslösende Ereignis (Anforderung) kann ein von einem Patienten durchgeführter "QR-Code-Scan" in der Praxis mittels seiner Kassen- bzw. Versicherten-App oder bei der eEB auch eine manuelle Anforderung aus dem Praxisverwaltungssystem durch Mitarbeitende der Praxis sein.
+Diese Technische Anlage zur elektronischen Ersatzbescheinigung (eEB) regelt organisatorische und technische Sachverhalte zur Durchführung der Übermittlung von Anfragen und von Bescheinigungen über die Berechtigung zur Inanspruchnahme von Leistungen im Rahmen der vertragsärztlichen Versorgung nach § 291 Abs. 9 Satz 2 bis 8 SGB V zwischen Leistungserbringern und den Trägern der gesetzlichen Krankenversicherung. Das Dokument beschreibt Use Cases und Schnittstellen an verwendeten Komponenten und Diensten der Telematikinfrastruktur. Die eEB kommt in Fällen zum Einsatz, in denen keine elektronische Gesundheitskarte (eGK) als Versicherungsnachweis und Träger digitaler Patientenstammdaten (z. B. Name, KVNR) vorgelegt werden kann.
 
-Hier gehts zu den [FHIR-Profilen](https://simplifier.net/vsdm-ersatzbescheinigung)
+Der Versand der eEB für gesetzlich Versicherte dient einer sicheren digitalen Übermittlung der Versichertenstammdaten von einer Krankenkasse an eine Praxis oder ein Krankenhaus via KIM. Dadurch kann eine Behandlung ermöglicht werden, wenn z.B. aufgrund von Verlust oder Beschädigung der eGK keine Daten via eGK übermittelt werden können. Die eEB ist somit ein Anspruchsnachweis zur Inanspruchnahme von Leistungen. Sie kann sowohl aus dem Praxisverwaltungssystem durch Mitarbeitende der Praxis als auch vom Versicherten via Kassen-App bei der Krankenkasse angefragt werden.
 
-> **Hinweis zu URLs in FHIR-Bundles**
->
-> Folgender Hinweis aufgrund von Rückmeldungen im Feld:
-> Einige Systeme zur Validierung der FHIR-Ressourcen dieses Projekts vermelden Fehler bei strenger Validierung, wenn **keine** `fullURL` zu einer Ressource im EEBAnfrageBundle angegeben ist.
-> Systeme zur Erstellung von FHIR-Ressourcen müssen neben den Angaben in den FHIR-Profilen auch immer die Spezifikation inkl. der Constraints konditionaler Abhängigkeiten berücksichtigen.
-> So ist die `fullUrl` in eines Bundle-Entry zunächst optional, jedoch nur für Transaktions-Bundles und Batches, siehe https://www.hl7.org/fhir/R4/bundle.html#bundle-unique
->
-> Die gematik stellt mit dem [TI-Validator](https://github.com/gematik/app-referencevalidator) ein Tool bereit, um solch eine strenge FHIR-Validierung in herstellereigenen Tests zu berücksichtigen.
+Regelungen über den Online-Check-In (PKV) sind hiervon nicht umfasst.
 
-> **Hinweis zu ePA-Sicherheitsmaßnahmen**
->
-> Mit dem 30.04.2025 ist das eEB-Verfahren aufgrund der ePA-Abhängigkeit zu den hcv-Sicherheitsmerkmalen eingeschränkt nutzbar, eEB-Anfragen via KIM bedürfen einer Überarbeitung. eEB-Bescheinigungen, die auf eine eEB-Anfrage via KIM zurückzuführen sind, enthalten zukünftig keine hcv-Merkmale. Hierzu wird ein neues Coverage FHIR-Profil EEBCoverageNoAddressLine eingeführt.
->
-> eEB-Bescheinigungen, die aus einer Versicherten-App (PKV oder GKV) angefordert werden, können weitehin nach der bestehenden Spezifikation ausgestellt werden.
+Die Technische Anlage wird durch den GKV-Spitzenverband gepflegt und in Ihrer aktuellen Fassung im Internet unter www.gkv-datenaustausch.de veröffentlicht.
+
+Die eEB orientiert sich beim genutzten Datensatz am etablierten VSDM- und VSDM 2-Standard der GKV.
